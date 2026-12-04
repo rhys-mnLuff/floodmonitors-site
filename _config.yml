@@ -1,0 +1,4 @@
+exclude:
+  - skills-lock.json
+  - tools
+  - .claude

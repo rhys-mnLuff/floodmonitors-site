@@ -1,0 +1,70 @@
+{
+  "_readme": "Credibility band under the hero. Edit entries here, not in index.html. type: supporter | reviewer | press | quote. Set show:false to hide an entry without touching the layout. Logos live in /uploads/supporters/ and are shown at one shared height, greyscale until hover.",
+  "label": "Supporters",
+  "entries": [
+    {
+      "name": "Lansitec",
+      "type": "supporter",
+      "logo": "uploads/supporters/lansitec.png",
+      "link": "https://www.lansitec.com",
+      "line": "",
+      "note": "Name and logo permission given 2 Dec 2026.",
+      "show": true
+    },
+    {
+      "name": "Maejo University",
+      "type": "supporter",
+      "logo": "uploads/supporters/maejo.png",
+      "link": "https://www.mju.ac.th",
+      "line": "Field-tested at Maejo University, Chiang Mai, Thailand",
+      "note": "Official logo from mju.ac.th, used unmodified.",
+      "show": true
+    },
+    {
+      "name": "DOST Central Luzon",
+      "type": "supporter",
+      "logo": "uploads/supporters/dost.jpg",
+      "link": "https://region3.dost.gov.ph",
+      "line": "DOST Central Luzon (SINAG/SARAi team) is helping identify pilot sites in Central Luzon",
+      "note": "Official logo from dost.gov.ph, used unmodified.",
+      "show": true
+    },
+    {
+      "name": "Akvo Atmospheric Water Systems",
+      "type": "supporter",
+      "logo": null,
+      "link": "",
+      "line": "",
+      "note": "Text only, exactly this name. Never their logo. Never wording that suggests they funded, built, tested or certified FMS.",
+      "show": true
+    },
+    {
+      "name": "Dr. C.P. David",
+      "title": "",
+      "type": "quote",
+      "logo": null,
+      "link": "",
+      "line": "This is a low-cost system that potentially can be a game changer if deployed in multiple sites of flood-prone river systems as part of their early warning system.",
+      "note": "TODO: title. Waiting on Dr. David's preferred title; put it in \"title\" and it appears under his name.",
+      "show": true
+    },
+    {
+      "name": "Data and Sensor Development Laboratory, Manila Observatory",
+      "type": "reviewer",
+      "logo": null,
+      "link": "",
+      "line": "Wiring and power design reviewed by the Data and Sensor Development Laboratory, Manila Observatory.",
+      "note": "Text only. Permission covers citing the lab, not their logo.",
+      "show": true
+    },
+    {
+      "name": "Mindanao Gold Star Daily",
+      "type": "press",
+      "logo": null,
+      "link": "https://mindanaogoldstardaily.com/american-teen-builds-solar-flood-sensor-for-farms-including-bukidnon-co-op",
+      "line": "",
+      "note": "Text only, no downloaded logo.",
+      "show": true
+    }
+  ]
+}
