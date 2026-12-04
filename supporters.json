@@ -41,7 +41,8 @@
       "logo": null,
       "link": "",
       "line": "This is a low-cost system that potentially can be a game changer if deployed in multiple sites of flood-prone river systems as part of their early warning system.",
-      "show": true
+      "show": true,
+      "todo": "TODO: title. Put Dr. David's preferred title in \"title\" once he confirms it."
     },
     {
       "name": "Data and Sensor Development Laboratory, Manila Observatory",
