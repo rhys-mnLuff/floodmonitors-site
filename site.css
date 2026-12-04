@@ -100,11 +100,12 @@ h1,h2,h3{text-wrap:balance}
 .stat .num{font:400 clamp(52px, 6vw, 72px)/1 var(--serif); color:var(--ink); letter-spacing:-0.02em}
 .stat .num small{font-size:.42em; color:var(--muted); margin-left:6px; letter-spacing:0}
 .stat p{margin-top:10px; font-size:17px; max-width:24ch}
-.dots{display:grid; grid-template-columns:repeat(10, 18px); gap:8px; margin-top:24px}
-.dots i{width:18px; height:18px; border-radius:50%; background:var(--rule)}
-@media (max-width:420px){ .dots{grid-template-columns:repeat(10, 15px); gap:7px} .dots i{width:15px; height:15px} }
+.dots{display:grid; grid-template-columns:repeat(15, 9px); gap:5px; margin-top:24px}
+.dots i{width:9px; height:9px; border-radius:50%; background:var(--rule)}
+.dots i.half{background:#8fb6cf}
+@media (max-width:900px){ .dots{grid-template-columns:repeat(20, 9px)} }
 .dots i.on{background:var(--water)}
-.source{margin-top:44px; font-size:14px; color:var(--muted)}
+.source{margin-top:44px; font-size:14px; color:var(--muted); max-width:78ch}
 @media (max-width:900px){ .stats{grid-template-columns:1fr; gap:44px} }
 
 /* how it works */

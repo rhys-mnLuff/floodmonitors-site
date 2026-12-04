@@ -14,8 +14,9 @@ MAILTO_SENSOR = "mailto:" + EMAIL + "?subject=" + "Extra%20sensors"
 e = lambda s: html.escape(s or "", quote=True)
 
 
-def dots(on, total):
-    cells = "".join('<i class="on"></i>' if i < on else "<i></i>" for i in range(total))
+def dots(on, total, warn=0):
+    """One dot per respondent: `on` filled, then `warn` half-tone, rest empty."""
+    cells = "".join('<i class="on"></i>' if i < on else '<i class="half"></i>' if i < on + warn else "<i></i>" for i in range(total))
     return f'<div class="dots" aria-hidden="true">{cells}</div>'
 
 
@@ -71,7 +72,7 @@ def main():
     rep = {
         "{{MAILTO}}": MAILTO, "{{MAILTO_SENSOR}}": MAILTO_SENSOR, "{{EMAIL}}": EMAIL,
         "{{SUPPORTERS}}": supporters_html(data),
-        "{{DOTS_16_36}}": dots(16, 36), "{{DOTS_31_38}}": dots(31, 38), "{{DOTS_10_23}}": dots(10, 23),
+        "{{DOTS_A}}": dots(52, 151, 43), "{{DOTS_B}}": dots(120, 165), "{{DOTS_C}}": dots(43, 150),
         "{{KITS}}": "<span></span>" * 12,
         "{{MAKER_FIGURE}}": maker,
     }
