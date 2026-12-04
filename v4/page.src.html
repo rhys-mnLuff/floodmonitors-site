@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMS: flood sensors that text barangays</title>
+<meta name="description" content="A ₱4,500 solar flood sensor that texts every phone on your list, keypad phones included, when water starts to rise.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FMS: flood sensors for barangays">
+<meta property="og:description" content="A solar sensor, a base station and SMS alerts to any phone. Starter kit ₱4,500.">
+<meta property="og:image" content="https://fms.floodmonitors.com/uploads/site/images/hero-flood-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ROOT}}favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fms.floodmonitors.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{CSS}}">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="nav__mark" href="#top" aria-label="FMS, back to the top">FMS</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#alerts">Alerts</a>
+      <a href="#survey">Survey</a>
+      <a href="#inside">Inside</a>
+      <a href="#prices">Prices</a>
+    </nav>
+    <a class="chip" href="#request">Request a unit</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero__text">
+      <h1 id="hero-h">Flood sensors for barangays.</h1>
+      <p class="hero__sub">A solar sensor for rural communities with little flood infrastructure. It texts every phone on your list when a flood starts.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#request">Request a test unit</a>
+        <a class="more" href="#alerts">See the alerts {{ICON:chevron-right}}</a>
+      </div>
+      <a class="press" href="https://mindanaogoldstardaily.com/american-teen-builds-solar-flood-sensor-for-farms-including-bukidnon-co-op" rel="noopener">Featured in <b>Mindanao Gold Star Daily</b> {{ICON:chevron-right}}</a>
+    </div>
+    <figure class="wrap hero__media">
+      <img src="{{ROOT}}uploads/site/images/hero-flood-2000.jpg" srcset="{{ROOT}}uploads/site/images/hero-flood-1200.jpg 1200w, {{ROOT}}uploads/site/images/hero-flood-2000.jpg 2000w" sizes="(min-width: 1200px) 1120px, 92vw" width="2000" height="1500" alt="A tricycle drives through a flooded town street lined with shops" fetchpriority="high">
+      <figcaption>Macabebe, Pampanga. Not an FMS site.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sup-sec" aria-labelledby="sup-h">
+    <div class="wrap sup-head">
+      <h2 id="sup-h">Backed and checked by</h2>
+      <button class="pause" type="button" aria-pressed="false" data-pause>{{ICON:pause}}<span>Pause</span></button>
+    </div>
+    <div class="marquee" data-marquee>
+      <div class="marquee__track">
+        <ul class="marquee__list">{{SUPPORTERS}}</ul>
+        <ul class="marquee__list" aria-hidden="true">{{SUPPORTERS_COPY}}</ul>
+      </div>
+    </div>
+    <figure class="wrap quote reveal">
+      <blockquote>&ldquo;{{QUOTE}}&rdquo;</blockquote>
+      <figcaption>{{QUOTE_BY}}</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec sec--grey" id="survey" aria-labelledby="survey-h">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <h2 id="survey-h">What 165 people told me.</h2>
+        <p>Residents, farmers, barangay officials and disaster office staff, about their last flood.</p>
+      </header>
+      <div class="bento bento--3">
+        <div class="tile reveal"><p class="big">52<small>of 151</small></p><p>got no warning at all. Another 43 had under an hour.</p></div>
+        <div class="tile reveal"><p class="big">120<small>of 165</small></p><p>were flooded at least once in the past year.</p></div>
+        <div class="tile reveal"><p class="big">43<small>of 150</small></p><p>have weak or no phone signal where they live.</p></div>
+        <figure class="tile tile--dark tile--wide reveal">
+          <blockquote>&ldquo;If it rains overnight, our area will definitely get flooded because our area is lower than the road.&rdquo;</blockquote>
+          <figcaption>Resident, Dipolog City, Zamboanga del Norte</figcaption>
+        </figure>
+      </div>
+      <p class="fine">FMS flood survey, Philippines, October to December 2026. Each figure counts the people who answered that question. Not a random sample; still collecting.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="alerts" aria-labelledby="alerts-h">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <h2 id="alerts-h">Raise the water. See the text.</h2>
+        <p>Drag the level. These are the messages the system sends, in English or Filipino.</p>
+      </header>
+      <div class="alert reveal">
+        <div class="panel" data-flow data-level="2">
+          <div class="chainwrap">
+            <ol class="chain" aria-label="How a reading travels">
+              <li class="node" data-at="0"><span class="node__dot">{{ICON:cloud-rain}}</span><span>Rain</span></li>
+              <li class="node" data-at="0"><span class="node__dot">{{ICON:droplets}}</span><span>Sensor</span></li>
+              <li class="node" data-at="0"><span class="node__dot">{{ICON:radio-tower}}</span><span>Base station</span></li>
+              <li class="node" data-at="1"><span class="node__dot">{{ICON:smartphone}}</span><span>Phones</span></li>
+              <li class="node" data-at="0"><span class="node__dot">{{ICON:chart-line}}</span><span>Dashboard</span></li>
+            </ol>
+            <i class="pulse" aria-hidden="true"></i><i class="pulse" aria-hidden="true"></i><i class="pulse" aria-hidden="true"></i>
+          </div>
+          <div class="gauge">
+            <label for="level">Water at the sensor: <b id="level-name">Water pooling</b></label>
+            <input id="level" type="range" min="0" max="3" step="1" value="2" aria-describedby="sms-body">
+            <div class="gauge__marks" aria-hidden="true"><span>Dry</span><span>Wet soil</span><span>Water pooling</span><span>Flooding</span></div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="seg" role="group" aria-label="Message language">
+            <button type="button" aria-pressed="true" data-lang="en">English</button>
+            <button type="button" aria-pressed="false" data-lang="fil">Filipino</button>
+          </div>
+          <div class="phone__screen">
+            <p class="phone__from">FMS</p>
+            <p class="phone__meta">Text message</p>
+            <p class="bubble" id="sms-body" aria-live="polite"></p>
+            <p class="phone__count" id="sms-count"></p>
+          </div>
+        </div>
+      </div>
+      <ul class="facts reveal">
+        <li>{{ICON:shield-check}}<span>It alerts only after several readings in a row, so a splash does not set it off.</span></li>
+        <li>{{ICON:smartphone}}<span>Any phone that gets SMS, keypad phones included.</span></li>
+        <li>{{ICON:chart-line}}<span>Every reading also goes to a live dashboard for the disaster office.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="measures" aria-labelledby="measures-h">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <h2 id="measures-h">It catches a flood the moment it starts.</h2>
+      </header>
+      <div class="bento bento--3 measures">
+        <div class="tile tile--grey reveal">{{ICON:droplets}}<h3>Soil first</h3><p>It watches soil moisture and rain. When the ground is soaked it cannot take more water, so a flood is close.</p></div>
+        <div class="tile tile--grey reveal">{{ICON:waves}}<h3>Then standing water</h3><p>A strip a few centimetres off the ground detects the first water pooling on the surface. It reports the moment water is there, the signal that matters most.</p></div>
+        <div class="tile tile--grey reveal">{{ICON:siren}}<h3>Why that is enough</h3><p>A remote barangay often has no flood gauge of its own. The first standing water is the moment people need to move, and that is when the text goes out.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--grey" id="inside" aria-labelledby="inside-h">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <h2 id="inside-h">Inside the sensor.</h2>
+        <p>Tap a dot to see what each part does.</p>
+      </header>
+      <div class="explore reveal">
+        <figure class="explore__img">
+          <img src="{{ROOT}}uploads/site/images/v3-skyline.jpg" width="1400" height="1049" alt="The FMS sensor in its clear sealed case beside its solar panel, on grass with apartment towers behind" loading="lazy">
+          <button class="spot" type="button" style="--x: 30%; --y: 22%" data-spot="0" aria-pressed="true"><span class="visually-hidden">Sealed case</span></button>
+          <button class="spot" type="button" style="--x: 36%; --y: 37%" data-spot="1" aria-pressed="false"><span class="visually-hidden">Controller and radio</span></button>
+          <button class="spot" type="button" style="--x: 47%; --y: 64%" data-spot="2" aria-pressed="false"><span class="visually-hidden">Water sensor</span></button>
+          <button class="spot" type="button" style="--x: 64%; --y: 71%" data-spot="3" aria-pressed="false"><span class="visually-hidden">Solar panel</span></button>
+        </figure>
+        <div class="explore__info" aria-live="polite">
+          <p class="explore__n" id="spot-n">1 of 4</p>
+          <h3 id="spot-t">Sealed case</h3>
+          <p id="spot-d">A clear, sealed box keeps rain out and lets you see the electronics without opening it.</p>
+          <div class="explore__nav">
+            <button type="button" class="round" data-step="-1" aria-label="Previous part"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button type="button" class="round" data-step="1" aria-label="Next part">{{ICON:chevron-right}}</button>
+          </div>
+        </div>
+      </div>
+      <div class="bento bento--3 specs">
+        <div class="tile reveal"><p class="big big--s">0</p><p>false alarms in 1,896 dry readings.</p></div>
+        <div class="tile reveal"><p class="big big--s">15 s</p><p>median time from sensor to server.</p></div>
+        <div class="tile reveal"><p class="big big--s">1 km</p><p>radio range to the base station, as tested.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="maker" aria-labelledby="maker-h">
+    <div class="wrap maker">
+      <figure class="maker__photo reveal">
+        <img src="{{ROOT}}uploads/site/images/rhys-with-v3.jpg" width="590" height="442" alt="Me kneeling on a field and pointing at the FMS sensor" loading="lazy">
+      </figure>
+      <div class="maker__text reveal">
+        <h2 id="maker-h">Built by one student.</h2>
+        <p>I designed the circuit, the radio link and the C++ firmware on Arduino, then took it to the people who deal with floods.</p>
+        <p class="fine">Utility Model Application No. 22026050873, IPOPHL, pending.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--grey" id="prices" aria-labelledby="prices-h">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <h2 id="prices-h">Kits and prices.</h2>
+        <p>Buy the base station once, then add sensors where water collects. No subscription.</p>
+      </header>
+      <div class="bento bento--2">
+        <div class="tile reveal"><h3>Starter kit</h3><p class="price">₱4,500</p><p>A base station and one solar sensor, with SMS alerts and the live dashboard.</p></div>
+        <div class="tile reveal"><h3>Extra sensor</h3><p class="price">₱2,000</p><p>Each, for the first 10 customers. Then ₱3,800.</p></div>
+      </div>
+      <div class="calc reveal" data-calc>
+        <div class="calc__in">
+          <h3>Price it for your area.</h3>
+          <label for="spots">Spots where water collects: <b id="spots-n">3</b></label>
+          <input id="spots" type="range" min="1" max="20" step="1" value="3">
+        </div>
+        <div class="calc__out" aria-live="polite">
+          <div class="bar"><p class="bar__label">FMS</p><span class="bar__fill bar__fill--fms" id="bar-fms"></span><p class="bar__val" id="val-fms">₱12,100</p></div>
+          <div class="bar"><p class="bar__label">Commercial stations</p><span class="bar__fill" id="bar-com"></span><p class="bar__val" id="val-com">₱162,000</p></div>
+          <p class="calc__save" id="calc-save">₱149,900 less.</p>
+        </div>
+        <p class="fine calc__note">FMS: one starter kit plus extra sensors at ₱3,800, the most you would pay. Commercial: one Onset HOBO MicroRX RX2104 with solar panel per spot, about ₱54,000 each at the manufacturer’s list price, checked 15 Nov 2026 at about ₱58 per USD.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="request" aria-labelledby="request-h">
+    <div class="wrap narrow">
+      <header class="sec__head reveal">
+        <h2 id="request-h">Is your spot a good fit?</h2>
+        <p>Tick what is true. Your answers go into the request email.</p>
+      </header>
+      <fieldset class="checks reveal">
+        <legend class="visually-hidden">Site checklist</legend>
+        <label><input type="checkbox" data-check="Water collects there after heavy rain"><span class="box">{{ICON:check}}</span>Water collects there after heavy rain.</label>
+        <label><input type="checkbox" data-check="It gets a few hours of direct sun"><span class="box">{{ICON:check}}</span>It gets a few hours of direct sun.</label>
+        <label><input type="checkbox" data-check="A building with a wall outlet and phone signal is within 1 km"><span class="box">{{ICON:check}}</span>A building with a wall outlet and phone signal is within 1 km.</label>
+      </fieldset>
+      <p class="verdict" id="verdict" aria-live="polite">Tick the boxes that apply.</p>
+      <div class="request__cta reveal">
+        <a class="btn" id="request-btn" href="{{MAILTO}}">Request a test unit</a>
+        <p class="status">{{ICON:map-pin}}<span>On test with the Pateros MDRRMO since 23 November 2026.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--grey" id="faq" aria-labelledby="faq-h">
+    <div class="wrap narrow">
+      <h2 id="faq-h" class="faq__h">Questions.</h2>
+      <div class="faq">
+        <details><summary>Who sets the alert level?{{ICON:plus}}</summary><p>Your disaster office or response team. The sensor alerts only after several readings in a row cross it.</p></details>
+        <details><summary>What do the texts cost?{{ICON:plus}}</summary><p>Ordinary prepaid SMS load on the base station’s SIM. There is no subscription.</p></details>
+        <details><summary>Does it replace PAGASA warnings?{{ICON:plus}}</summary><p>No. FMS alerts support official PAGASA and LGU warnings. They add a reading from the exact spot where your water collects.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__letter">If floods reach a community you look after, I would like to put a test unit there. Write to me and I will set it up with your disaster office.</p>
+    <p class="foot__sign">FMS, Manila, December 2026</p>
+    <div class="foot__base">
+      <span>&copy; 2026 FMS. Utility Model Application No. 22026050873 (IPOPHL, pending). Hero photograph via Wikimedia Commons (CC0). Other photographs are my own.</span>
+      <nav aria-label="Footer"><a href="#alerts">Alerts</a><a href="#prices">Prices</a><a href="https://bench-dashboard.floodmonitors.com">Live dashboard</a><a href="{{MAILTO}}">Email</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const peso = (n) => '₱' + n.toLocaleString('en-PH');
+
+  /* Alerts: wording from the FMS alert server templates */
+  const T = {
+    en: [null,
+      'FMS FLOOD WATCH - Pateros: Ground near the sensor is getting very wet. No flooding yet. Stay alert for updates. (4:12 PM)',
+      'FMS FLOOD WARNING - Pateros: Flooding is LIKELY in the next few hours near the sensor. Prepare now: move valuables up, charge phones, be ready to leave low areas. (4:12 PM)',
+      'FMS FLOODING NOW - Pateros: Water is rising at the sensor. Move to higher ground now and follow barangay/LGU instructions. Call 911 if in danger. (4:12 PM)'],
+    fil: [null,
+      'FMS BANTAY-BAHA - Pateros: Basang-basa na ang lupa malapit sa sensor. Wala pang baha. Maging alerto sa susunod na abiso. (4:12 PM)',
+      'FMS BABALA SA BAHA - Pateros: Malamang bumaha sa loob ng ilang oras malapit sa sensor. Maghanda na: itaas ang gamit, i-charge ang telepono, humanda lumikas. (4:12 PM)',
+      'FMS MAY BAHA NA - Pateros: Tumataas ang tubig sa sensor. Lumikas na sa mataas na lugar at sundin ang barangay/LGU. Tumawag sa 911 kung nasa panganib. (4:12 PM)']
+  };
+  const names = ['Dry', 'Wet soil', 'Water pooling', 'Flooding'];
+  const flow = $('[data-flow]'), range = $('#level'), body = $('#sms-body'), count = $('#sms-count');
+  let lang = 'en';
+  const nodes = $$('.node', flow);
+  const setRun = () => flow.style.setProperty('--run', ($('.chainwrap', flow).offsetWidth * 0.8) + 'px');
+  const apply = () => {
+    const v = +range.value, txt = T[lang][v];
+    flow.dataset.level = v; $('#level-name').textContent = names[v];
+    nodes.forEach((n) => n.classList.toggle('is-on', n.dataset.at === '0' || v >= 1));
+    body.classList.toggle('bubble--none', !txt);
+    body.textContent = txt || 'No text while it stays dry. Readings still go to the dashboard every few minutes.';
+    count.textContent = txt ? txt.length + ' characters' : '';
+  };
+  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+    lang = b.dataset.lang; $$('[data-lang]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply();
+  }));
+  setRun(); if ('ResizeObserver' in window) new ResizeObserver(setRun).observe($('.chainwrap', flow)); else addEventListener('resize', setRun, { passive: true }); range.addEventListener('input', apply); apply();
+
+  /* Supporters marquee */
+  const mq = $('[data-marquee]'), pb = $('[data-pause]');
+  pb.addEventListener('click', () => {
+    const on = !mq.hasAttribute('data-paused'); mq.toggleAttribute('data-paused', on);
+    pb.setAttribute('aria-pressed', String(on)); $('span', pb).textContent = on ? 'Play' : 'Pause';
+  });
+
+  /* Hardware hotspots */
+  const P = [
+    ['Sealed case', 'A clear, sealed box keeps rain out and lets you see the electronics without opening it.'],
+    ['Controller and radio', 'An Arduino reads the sensors every few minutes. A 433 MHz radio sends each reading to the base station, tested to about 1 km.'],
+    ['Water sensor', 'The strip sits a few centimetres off the ground and detects standing water. A probe in the soil reads moisture, and a pad reads rainfall.'],
+    ['Solar panel', 'Charges the battery by day, so the sensor needs no wall power where the water pools.']
+  ];
+  const spots = $$('.spot');
+  let cur = 0;
+  const show = (i) => {
+    cur = (i + P.length) % P.length;
+    spots.forEach((s, k) => s.setAttribute('aria-pressed', String(k === cur)));
+    $('#spot-n').textContent = (cur + 1) + ' of ' + P.length; $('#spot-t').textContent = P[cur][0]; $('#spot-d').textContent = P[cur][1];
+  };
+  spots.forEach((s) => s.addEventListener('click', () => show(+s.dataset.spot)));
+  $$('[data-step]').forEach((b) => b.addEventListener('click', () => show(cur + +b.dataset.step)));
+
+  /* Cost calculator */
+  const sp = $('#spots');
+  const calc = () => {
+    const n = +sp.value, fms = 4500 + (n - 1) * 3800, com = n * 54000;
+    $('#spots-n').textContent = n; $('#val-fms').textContent = peso(fms); $('#val-com').textContent = peso(com);
+    $('#bar-fms').style.transform = 'scaleX(' + (fms / com) + ')';
+    $('#calc-save').textContent = peso(com - fms) + ' less, ' + Math.round(100 - fms / com * 100) + '% below the commercial price.';
+    mail();
+  };
+
+  /* Site checklist feeds the request email */
+  const checks = $$('[data-check]'), btn = $('#request-btn'), base = btn.getAttribute('href').split('?')[0];
+  function mail() {
+    const ok = checks.filter((c) => c.checked).length;
+    $('#verdict').textContent = ok === 3 ? 'Good fit. Send the request and I will set it up with your disaster office.'
+      : ok === 0 ? 'Tick the boxes that apply.' : 'Still worth asking. Say what is missing and I will check the spot with you.';
+    const lines = ['Hi, I would like a test unit.', '', 'Barangay / town:', 'Spots where water collects: ' + sp.value, '']
+      .concat(checks.map((c) => (c.checked ? '[yes] ' : '[not sure] ') + c.dataset.check));
+    btn.href = base + '?subject=' + encodeURIComponent('Test unit request') + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+  checks.forEach((c) => c.addEventListener('change', mail));
+  sp.addEventListener('input', calc); calc();
+
+  /* Reveal on scroll, and stop the marquee off-screen */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.reveal').forEach((el) => io.observe(el));
+    new IntersectionObserver(([e]) => mq.toggleAttribute('data-offscreen', !e.isIntersecting)).observe(mq);
+  } else $$('.reveal').forEach((el) => el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
