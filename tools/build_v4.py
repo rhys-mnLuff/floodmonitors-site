@@ -29,21 +29,39 @@ def supporters(d):
         line = x.get("line") or {"supporter": "Supporter", "reviewer": "Technical review", "press": "Featured in the press"}[x["type"]]
         if x["type"] == "reviewer":
             name, line = "Manila Observatory", "Its Data and Sensor Development Laboratory reviewed the wiring and power design"
-        if x["type"] == "press":
-            line = "Featured in the press"
         mark = f'<img src="{pre}{e(x["logo"])}" alt="{e(x["name"])}">' if x.get("logo") else f'<span class="sup__name">{e(name)}</span>'
         inner = f'<span class="sup__mark">{mark}</span><span class="sup__line">{e(line)}</span>'
         rows.append(f'<li class="sup"><a href="{e(x["link"])}" rel="noopener">{inner}</a></li>' if x.get("link") else f'<li class="sup">{inner}</li>')
     return "".join(rows)
+
+GROUPS = [("supporter", "Backing the project"), ("reviewer", "Checked the design"), ("press", "Press and features")]
+def shown(d):
+    return [x for x in d["entries"] if x.get("show") and x["type"] in ("supporter", "reviewer", "press")]
+
+def supporters_all(d):
+    out = []
+    for t, title in GROUPS:
+        items = []
+        for x in [x for x in shown(d) if x["type"] == t]:
+            name = "Manila Observatory" if t == "reviewer" else x["name"]
+            line = ("Its Data and Sensor Development Laboratory reviewed the wiring and power design" if t == "reviewer"
+                    else x.get("line") or {"supporter": "Supporter", "press": "Featured in the press"}[t])
+            ini = "".join(w[0] for w in re.findall(r"[A-Z][A-Za-z]+", name) if w not in ("And", "The", "Of"))[:2]
+            mark = f'<img src="{pre}{e(x["logo"])}" alt="" loading="lazy">' if x.get("logo") else f'<b aria-hidden="true">{e(ini)}</b>'
+            body = f'<span class="card__mark">{mark}</span><span class="card__name">{e(name)}</span><span class="card__line">{e(line)}</span>'
+            items.append(f'<li><a class="card" href="{e(x["link"])}" rel="noopener">{body}</a></li>' if x.get("link") else f'<li><div class="card">{body}</div></li>')
+        if items:
+            out.append(f'<section class="dlg__group"><h3>{title} <span>{len(items)}</span></h3><ul class="cards">{"".join(items)}</ul></section>')
+    return "".join(out)
 
 d = json.loads((ROOT / "supporters.json").read_text())
 q = next(x for x in d["entries"] if x["type"] == "quote" and x.get("show"))
 src = (ROOT / "v4/page.src.html").read_text()
 sup = supporters(d)
 rep = {
-    "{{ROOT}}": pre, "{{CSS}}": "v4/page.css" if at_root else "page.css",
+    "{{ROOT}}": pre, "{{CSS}}": ("v4/page.css" if at_root else "page.css") + "?v=" + __import__("hashlib").sha1((ROOT / "v4/page.css").read_bytes()).hexdigest()[:8],
     "{{MAILTO}}": f"mailto:{EMAIL}?subject=Test%20unit%20request",
-    "{{SUPPORTERS}}": sup,
+    "{{SUPPORTERS}}": sup, "{{SUP_ALL}}": supporters_all(d), "{{SUP_COUNT}}": str(len(shown(d))),
     "{{SUPPORTERS_COPY}}": re.sub(r'<a href=', '<a tabindex="-1" href=', sup),
     "{{QUOTE}}": e(q["line"]), "{{QUOTE_BY}}": e(q["name"]) + (f', {e(q["title"])}' if q.get("title") else ""),
 }

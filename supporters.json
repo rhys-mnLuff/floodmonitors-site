@@ -30,7 +30,9 @@
       "name": "DOST-SINAG and SARAI CENTRO",
       "type": "supporter",
       "line": "Central Luzon Team",
-      "show": true
+      "show": true,
+      "logo": "uploads/supporters/sarai.png",
+      "link": "https://sarai.ph"
     },
     {
       "name": "Akvo Atmospheric Water Systems",
@@ -65,6 +67,14 @@
       "link": "https://mindanaogoldstardaily.com/american-teen-builds-solar-flood-sensor-for-farms-including-bukidnon-co-op",
       "line": "",
       "show": true
+    },
+    {
+      "name": "Asian Environmental Youth Network",
+      "type": "press",
+      "link": "https://www.aeyn.org/our-heroes-1",
+      "line": "Writing an Our Heroes feature on FMS",
+      "show": true,
+      "logo": "uploads/supporters/aeyn.png"
     }
   ]
 }

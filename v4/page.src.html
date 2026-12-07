@@ -51,8 +51,11 @@
 
   <section class="sup-sec" aria-labelledby="sup-h">
     <div class="wrap sup-head">
-      <h2 id="sup-h">Backed and checked by</h2>
-      <button class="pause" type="button" aria-pressed="false" data-pause>{{ICON:pause}}<span>Pause</span></button>
+      <h2 id="sup-h" class="sup-count"><b>{{SUP_COUNT}}</b><span>organisations behind FMS</span></h2>
+      <div class="sup-tools">
+        <button class="pill" type="button" data-open="dlg-sup">See all {{SUP_COUNT}}</button>
+        <button class="pause" type="button" aria-pressed="false" data-pause>{{ICON:pause}}<span>Pause</span></button>
+      </div>
     </div>
     <div class="marquee" data-marquee>
       <div class="marquee__track">
@@ -246,6 +249,44 @@
   </section>
 </main>
 
+<button class="fab" type="button" data-open="dlg-rain">{{ICON:cloud-rain}}<span>Rain near you</span></button>
+
+<dialog class="dlg" id="dlg-sup" aria-labelledby="dlg-sup-h">
+  <div class="dlg__in">
+    <header class="dlg__head">
+      <h2 id="dlg-sup-h">{{SUP_COUNT}} organisations behind FMS</h2>
+      <button class="dlg__x" type="button" data-close aria-label="Close">{{ICON:plus}}</button>
+    </header>
+    {{SUP_ALL}}
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-rain" aria-labelledby="dlg-rain-h">
+  <div class="dlg__in">
+    <header class="dlg__head">
+      <h2 id="dlg-rain-h">Rain near you</h2>
+      <button class="dlg__x" type="button" data-close aria-label="Close">{{ICON:plus}}</button>
+    </header>
+    <p class="dlg__sub">Look up a town to see the next three days of rain, hour by hour.</p>
+    <form class="rain__form" id="rain-form">
+      <input type="search" id="rain-q" placeholder="Town, e.g. Candaba" autocomplete="off" aria-label="Town or city in the Philippines">
+      <button class="pill pill--dark" type="submit">Search</button>
+    </form>
+    <button class="more rain__geo" id="rain-geo" type="button">{{ICON:map-pin}} Use my location</button>
+    <p class="rain__status" id="rain-status" aria-live="polite"></p>
+    <ul class="rain__picks" id="rain-picks"></ul>
+    <div class="rain__out" id="rain-out" hidden>
+      <p class="rain__place" id="rain-place"></p>
+      <div class="rain__chart" id="rain-chart" role="img"></div>
+      <div class="rain__days" id="rain-days"></div>
+      <p class="rain__peak" id="rain-peak"></p>
+      <p class="rain__key"><i class="k k--y"></i>Yellow 7.5 to 15 mm <i class="k k--o"></i>Orange 15 to 30 mm <i class="k k--r"></i>Red over 30 mm, in one hour. These are PAGASA’s rainfall warning colours.</p>
+      <a class="btn" id="rain-ask" href="{{MAILTO}}">Ask for a sensor here</a>
+    </div>
+    <p class="fine">Forecast from Open-Meteo. It is a forecast, not a warning: follow PAGASA and your LGU.</p>
+  </div>
+</dialog>
+
 <footer class="foot">
   <div class="wrap">
     <p class="foot__letter">If floods reach a community you look after, I would like to put a test unit there. Write to me and I will set it up with your disaster office.</p>
@@ -290,6 +331,56 @@
     lang = b.dataset.lang; $$('[data-lang]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply();
   }));
   setRun(); if ('ResizeObserver' in window) new ResizeObserver(setRun).observe($('.chainwrap', flow)); else addEventListener('resize', setRun, { passive: true }); range.addEventListener('input', apply); apply();
+
+  /* Dialogs: supporters list and rain lookup */
+  $$('[data-open]').forEach((b) => b.addEventListener('click', () => { const d = document.getElementById(b.dataset.open); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }));
+  $$('dialog').forEach((d) => {
+    d.addEventListener('click', (ev) => { if (ev.target === d || ev.target.closest('[data-close]')) d.close(); });
+  });
+  const rq = $('#rain-q'), picks = $('#rain-picks'), status = $('#rain-status'), out = $('#rain-out');
+  const say = (t) => { status.textContent = t; };
+  const lvl = (mm) => mm > 30 ? 'r' : mm >= 15 ? 'o' : mm >= 7.5 ? 'y' : '';
+  const lvlName = { y: 'Yellow', o: 'Orange', r: 'Red' };
+  async function forecast(lat, lon, place) {
+    picks.replaceChildren(); out.hidden = true; say('Loading the forecast…');
+    try {
+      const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(2) + '&longitude=' + lon.toFixed(2) + '&hourly=precipitation&daily=precipitation_sum&forecast_days=3&timezone=Asia%2FManila');
+      if (!r.ok) throw 0;
+      const f = await r.json(), mm = f.hourly.precipitation, times = f.hourly.time;
+      const top = Math.max(15, ...mm), chart = $('#rain-chart');
+      chart.replaceChildren(...mm.map((v, i) => { const b = document.createElement('i'); b.style.transform = 'scaleY(' + Math.max(v / top, v > 0 ? 0.03 : 0) + ')'; b.className = lvl(v) && 'b--' + lvl(v); b.title = times[i].slice(5).replace('T', ' ') + ', ' + v + ' mm'; return b; }));
+      const peakI = mm.indexOf(Math.max(...mm)), peak = mm[peakI];
+      chart.setAttribute('aria-label', 'Hourly rain for the next 72 hours. Heaviest hour ' + peak + ' mm.');
+      $('#rain-days').replaceChildren(...f.daily.time.map((t, i) => { const p = document.createElement('p'); p.innerHTML = '<b></b><span></span>'; p.firstChild.textContent = new Date(t + 'T12:00:00+08:00').toLocaleDateString('en-PH', { weekday: 'short', month: 'short', day: 'numeric' }); p.lastChild.textContent = f.daily.precipitation_sum[i].toFixed(1) + ' mm'; return p; }));
+      const when = new Date(times[peakI] + ':00+08:00').toLocaleString('en-PH', { weekday: 'short', hour: 'numeric' });
+      $('#rain-peak').textContent = peak === 0 ? 'No rain in the forecast for the next three days.'
+        : 'Heaviest hour: ' + peak + ' mm, ' + when + '.' + (lvl(peak) ? ' That is in PAGASA’s ' + lvlName[lvl(peak)] + ' range.' : ' Below PAGASA’s warning colours.');
+      $('#rain-place').textContent = place;
+      const body = ['Hi, I would like a test unit.', '', 'Place: ' + place, 'Spots where water collects:', ''].join('\n');
+      $('#rain-ask').href = 'mailto:fms-sales@luffmans.com?subject=' + encodeURIComponent('Test unit request: ' + place) + '&body=' + encodeURIComponent(body);
+      out.hidden = false; say('');
+    } catch (err) { say('Could not load the forecast. Check your connection and try again.'); }
+  }
+  $('#rain-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); const q = rq.value.trim(); if (!q) return;
+    out.hidden = true; say('Searching…'); picks.replaceChildren();
+    try {
+      const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&countryCode=PH&language=en&name=' + encodeURIComponent(q));
+      const g = await r.json();
+      if (!g.results || !g.results.length) return say('No town found with that name. Try the municipality.');
+      if (g.results.length === 1) { const x = g.results[0]; return forecast(x.latitude, x.longitude, [x.name, x.admin2 && x.admin2.replace('Province of ', '')].filter(Boolean).join(', ')); }
+      say('Pick one:');
+      picks.replaceChildren(...g.results.map((x) => {
+        const li = document.createElement('li'), b = document.createElement('button'), label = [x.name, x.admin2 && x.admin2.replace('Province of ', ''), x.admin1].filter(Boolean).join(', ');
+        b.type = 'button'; b.textContent = label; b.addEventListener('click', () => forecast(x.latitude, x.longitude, label)); li.append(b); return li;
+      }));
+    } catch (err) { say('Search failed. Check your connection and try again.'); }
+  });
+  $('#rain-geo').addEventListener('click', () => {
+    if (!navigator.geolocation) return say('Location is not available in this browser.');
+    say('Finding you…');
+    navigator.geolocation.getCurrentPosition((p) => forecast(p.coords.latitude, p.coords.longitude, 'Your location'), () => say('Location was blocked. Search for your town instead.'), { timeout: 10000, maximumAge: 600000 });
+  });
 
   /* Supporters marquee */
   const mq = $('[data-marquee]'), pb = $('[data-pause]');
