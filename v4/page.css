@@ -59,6 +59,7 @@ button, input { font: inherit; color: inherit; }
 .hero h1 { font-size: var(--h1); font-weight: 700; line-height: 1.03; letter-spacing: -0.035em; max-width: 12ch; }
 .hero__sub { font-size: var(--lead); line-height: 1.4; color: var(--ink-2); max-width: 44ch; letter-spacing: -0.015em; }
 .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 28px; margin-top: 10px; }
+@media (max-width: 44rem) { .hero__cta { gap: 12px 18px; } .hero__cta .btn { padding-inline: 20px; } }
 .hero__media { margin-top: clamp(40px, 6vw, 72px); position: relative; }
 .hero__media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%; border-radius: var(--r-lg); }
 .hero__media figcaption { position: absolute; right: 18px; bottom: 14px; font-size: 0.75rem; color: var(--dark-ink); text-shadow: 0 1px 6px var(--shade-70); }
@@ -325,3 +326,31 @@ a.card:hover { background: var(--bg-3); }
 .k--y { background: var(--lv-1); } .k--o { background: var(--lv-2); margin-left: 6px; } .k--r { background: var(--lv-3); margin-left: 6px; }
 .rain__out .btn { justify-self: start; }
 @media (prefers-reduced-motion: reduce) { .dlg[open] { animation: none; } .rain__chart i { transition: none; } }
+
+/* Credentials row: award + press, one quiet strip under the CTAs */
+.creds { --gold: oklch(64% 0.115 78); display: flex; justify-content: center; align-items: center; margin-top: 18px; }
+.cred { display: flex; align-items: center; gap: 12px; padding: 4px 28px; color: inherit; text-decoration: none; text-align: left; }
+.cred + .cred { border-left: 1px solid var(--rule); }
+.cred__seal { position: relative; width: 58px; height: 58px; flex: none; display: grid; place-items: center; color: var(--gold); }
+.cred__seal--icon { width: 44px; height: 44px; margin: 7px; border-radius: 50%; background: var(--bg-2); color: var(--ink-2); transition: background-color 0.2s var(--ease); }
+.cred__seal--icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.award__wreath { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; overflow: visible; }
+.award__stem { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; }
+.award__wreath path:not(.award__stem) { transform-box: fill-box; transform-origin: 0 50%; animation: cred-leaf 0.5s calc(0.3s + var(--i) * 70ms) var(--ease-out) both; }
+.cred__rank { position: relative; display: grid; justify-items: center; line-height: 1; margin-top: -3px; }
+.cred__rank b { font: 700 1.3125rem/1 var(--font-display); letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cred__rank small { font-size: 0.4375rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.cred__text { display: grid; gap: 3px; }
+.cred__text small { font-size: 0.75rem; line-height: 1.2; color: var(--muted); letter-spacing: 0.005em; }
+.cred__text b { display: inline-flex; align-items: center; gap: 2px; font: 600 1rem/1.2 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+.cred__text b svg { width: 14px; height: 14px; color: var(--muted); transition: transform 0.2s var(--ease); }
+.cred--link:hover .cred__seal--icon { background: var(--bg-3); }
+.cred--link:hover b svg { transform: translateX(2px); }
+.cred--link:hover b { color: var(--accent); }
+@keyframes cred-leaf { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .award__wreath path { animation: none; } }
+@media (max-width: 40rem) {
+  .creds { flex-direction: column; align-items: stretch; width: min(100%, 300px); margin-inline: auto; border-top: 1px solid var(--rule); }
+  .cred { padding: 12px 4px; }
+  .cred + .cred { border-left: 0; border-top: 1px solid var(--rule); }
+}
