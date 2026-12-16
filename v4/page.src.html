@@ -25,6 +25,7 @@
     <nav class="nav__links" aria-label="Sections">
       <a href="#alerts">Alerts</a>
       <a href="#survey">Survey</a>
+      <a href="#supporters">Supporters</a>
       <a href="#inside">Inside</a>
       <a href="#prices">Prices</a>
     </nav>
@@ -54,7 +55,7 @@
     </div>
     <figure class="wrap hero__media">
       <img src="{{ROOT}}uploads/site/images/hero-flood-2000.jpg" srcset="{{ROOT}}uploads/site/images/hero-flood-1200.jpg 1200w, {{ROOT}}uploads/site/images/hero-flood-2000.jpg 2000w" sizes="(min-width: 1200px) 1120px, 92vw" width="2000" height="1500" alt="A tricycle drives through a flooded town street lined with shops" fetchpriority="high">
-      <figcaption>Macabebe, Pampanga. Not an FMS site.</figcaption>
+      <figcaption>Photo: flooded street, Macabebe, Pampanga (not an FMS site)</figcaption>
     </figure>
   </section>
 
@@ -72,10 +73,6 @@
         <ul class="marquee__list" aria-hidden="true">{{SUPPORTERS_COPY}}</ul>
       </div>
     </div>
-    <figure class="wrap quote reveal">
-      <blockquote>&ldquo;{{QUOTE}}&rdquo;</blockquote>
-      <figcaption>{{QUOTE_BY}}</figcaption>
-    </figure>
   </section>
 
   <section class="sec sec--grey" id="survey" aria-labelledby="survey-h">
@@ -94,6 +91,168 @@
         </figure>
       </div>
       <p class="fine">FMS flood survey, Philippines, October to December 2026. Each figure counts the people who answered that question. Not a random sample; still collecting.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="supporters" aria-labelledby="supporters-h">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <h2 id="supporters-h">FMS Supporters</h2>
+        <p>Government offices, scientists and engineers who have tested, reviewed or helped place FMS.</p>
+      </header>
+
+      <ul class="stats reveal" aria-label="FMS in numbers">
+        <li><b>265</b><span>people surveyed</span></li>
+        <li><b>23 Nov 2026</b><span>live with Pateros MDRRMO since</span></li>
+        <li><b>0</b><span>false alarms in 1,896 dry readings</span></li>
+        <li><b>Top 32</b><span>of ~200, 39 countries. Semifinalist, Northeastern Next Up Founders Prize</span></li>
+      </ul>
+
+      <div class="sgroup reveal">
+        <h3 class="sgroup__h">Government</h3>
+        <ul class="scards">
+          <li class="scard">
+            <p class="scard__name">Pateros MDRRMO</p>
+            <p class="scard__org">Municipal Disaster Risk Reduction and Management Office</p>
+            <p class="scard__did">FMS test unit installed with MDRRMO staff.</p>
+            <p class="scard__meta"><time datetime="2026-11-23">23 Nov 2026</time></p>
+          </li>
+          <li class="scard">
+            <img class="scard__logo scard__logo--sq" src="{{ROOT}}uploads/supporters/dost.jpg" alt="DOST logo" width="150" height="150" loading="lazy">
+            <p class="scard__name">DOST Central Luzon</p>
+            <p class="scard__did">DOST Central Luzon (DOST-SINAG and SARAI CENTRO – Central Luzon Team) is helping identify pilot sites in Central Luzon.</p>
+            <p class="scard__meta"><a href="https://region3.dost.gov.ph" rel="noopener">region3.dost.gov.ph</a><a href="https://sarai.ph" rel="noopener">sarai.ph</a></p>
+          </li>
+          <li class="scard">
+            <p class="scard__name">DOST-TAPI</p>
+            <p class="scard__org">Technology Application and Promotion Institute</p>
+            <p class="scard__did">Referred FMS to DOST-ITDI's Technological Services Division for technical testing.</p>
+            <p class="scard__meta"><time datetime="2026-12-09">9 Dec 2026</time></p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sgroup reveal">
+        <h3 class="sgroup__h">Science and engineering review</h3>
+        <ul class="scards scards--4">
+          <li class="scard">
+            <p class="scard__name">Manila Observatory</p>
+            <p class="scard__org">Data and Sensor Development Laboratory</p>
+            <p class="scard__did">Reviewed the FMS wiring and power design. Engineers Earl Carlo Fatallo and Randy Lanuza.</p>
+            <p class="scard__meta"><time datetime="2026-12-01">1 Dec 2026</time><a href="https://observatory.ph" rel="noopener">observatory.ph</a></p>
+          </li>
+          <li class="scard">
+            <p class="scard__name">Dr. C.P. David</p>
+            <p class="scard__org">UP National Institute of Geological Sciences</p>
+            <p class="scard__did">Flood and river-systems advisor.</p>
+          </li>
+          <li class="scard">
+            <p class="scard__name">Dr. Maurice Duka</p>
+            <p class="scard__org">Associate Professor, UP Los Baños</p>
+            <p class="scard__did">Hydrology and flood modeling advisor. Offered testing at UPLB.</p>
+          </li>
+          <li class="scard">
+            <p class="scard__name">University of Colorado Boulder</p>
+            <p class="scard__org">Mortenson Center in Global Engineering &amp; Resilience</p>
+            <p class="scard__did">Advice on scaling flood telemetry.</p>
+            <p class="scard__meta"><time datetime="2026-11">Nov 2026</time></p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sgroup-row">
+        <div class="sgroup reveal">
+          <h3 class="sgroup__h">Industry</h3>
+          <ul class="scards scards--3">
+            <li class="scard">
+              <img class="scard__logo" src="{{ROOT}}uploads/supporters/lansitec.png" alt="Lansitec logo" width="2000" height="457" loading="lazy">
+              <p class="scard__name">Lansitec</p>
+              <p class="scard__meta"><a href="https://www.lansitec.com" rel="noopener">lansitec.com</a></p>
+            </li>
+            <li class="scard">
+              <img class="scard__logo" src="{{ROOT}}uploads/supporters/maejo.png" alt="Maejo University logo" width="500" height="109" loading="lazy">
+              <p class="scard__name">Maejo University</p>
+              <p class="scard__did">Field-tested at Maejo University, Chiang Mai, Thailand</p>
+              <p class="scard__meta"><a href="https://www.mju.ac.th" rel="noopener">mju.ac.th</a></p>
+            </li>
+            <li class="scard">
+              <p class="scard__name">Akvo Atmospheric Water Systems</p>
+            </li>
+          </ul>
+        </div>
+        <div class="sgroup reveal">
+          <h3 class="sgroup__h">Community</h3>
+          <ul class="scards scards--1">
+            <li class="scard">
+              <p class="scard__name">Rotary Club of Manila</p>
+              <p class="scard__did">FMS pilot proposal under Board review.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tcar reveal" data-tcar aria-roledescription="carousel" aria-label="What reviewers said">
+        <div class="tcar__track" tabindex="0">
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="1 of 11">
+            <blockquote>&ldquo;This is a low-cost system that potentially can be a game changer if deployed in multiple sites of flood-prone river systems as part of their early warning system.&rdquo;</blockquote>
+            <figcaption><b>Dr. C.P. David</b><span>UP National Institute of Geological Sciences &middot; Nov 2026</span></figcaption>
+          </figure>
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="2 of 11">
+            <blockquote>&ldquo;If the Philippines can adopt that in a larger scale then will be very helpful for us especially for the low-lying communities of the Philippines.&rdquo;</blockquote>
+            <figcaption><b>Dr. Maurice Duka</b><span>Associate Professor, UP Los Baños &middot; Nov 2026</span></figcaption>
+          </figure>
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="3 of 11">
+            <blockquote>&ldquo;We really are prone to a lot of disasters and we need these technologies right now and it needs to be low cost.&rdquo;</blockquote>
+            <figcaption><b>Dr. Maurice Duka</b><span>Associate Professor, UP Los Baños &middot; Nov 2026</span></figcaption>
+          </figure>
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="4 of 11">
+            <blockquote>&ldquo;This is a very welcome idea for future adoption purposes here in our municipality subject to the conditions set-forth with the existing policies, rules and regulations.&rdquo;</blockquote>
+            <figcaption><b>Marko S. Pielago</b><span>Municipal DRRM Officer, Pateros MDRRMO &middot; Nov 2026</span></figcaption>
+          </figure>
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="5 of 11">
+            <blockquote>&ldquo;Yes, actually your project is very promising for us in the context of the QCDRRMD.&rdquo;</blockquote>
+            <figcaption><b>Carl Oliver M. Luces</b><span>Operations Center Manager, Quezon City DRRMD &middot; Sep 2026</span></figcaption>
+          </figure>
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="6 of 11">
+            <blockquote>&ldquo;So imagine the 51 units of rain gauges that we have to maintain every year. If we can reduce the cost per instrument, that would significantly help us justifying our projects.&rdquo;</blockquote>
+            <figcaption><b>Carl Oliver M. Luces</b><span>Operations Center Manager, Quezon City DRRMD &middot; Sep 2026</span></figcaption>
+          </figure>
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="7 of 11">
+            <blockquote>&ldquo;We commend your initiative in developing a solar-powered flood monitoring and early warning system that can provide timely information to communities through SMS alerts.&rdquo;</blockquote>
+            <figcaption><b>Emilie S. Capellan</b><span>Program Manager, DOST-TAPI &middot; Nov 2026</span></figcaption>
+          </figure>
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="8 of 11">
+            <blockquote>&ldquo;Yes, it provides redundancy to observations should a formal network fail during disasters.&rdquo;</blockquote>
+            <figcaption><b>Manila Observatory</b><span>Data and Sensor Development Laboratory &middot; Oct 2026</span></figcaption>
+          </figure>
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="9 of 11">
+            <blockquote>&ldquo;FMS is an impressive project, especially because it brings together practical engineering, local communication technology, and a clear purpose: helping communities receive timely warnings when water levels rise.&rdquo;</blockquote>
+            <figcaption><b>Reggie Yu</b><span>President, Rotary Club of Manila &middot; Nov 2026</span></figcaption>
+          </figure>
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="10 of 11">
+            <em class="tcar__tag">From the community</em><blockquote>&ldquo;If it rains overnight, our area will definitely get flooded because our area is lower than the road. Once the drainage/canal gets full, the water flows straight into our area.&rdquo;</blockquote>
+            <figcaption><b>Resident</b><span>Dipolog City</span></figcaption>
+          </figure>
+          <figure class="tcar__slide" aria-roledescription="slide" aria-label="11 of 11">
+            <em class="tcar__tag">From the community</em><blockquote>&ldquo;It flooded two weeks before harvest. We saved nothing.&rdquo;</blockquote>
+            <figcaption><b>Farmer</b><span>Candaba, Pampanga (translated from Filipino)</span></figcaption>
+          </figure>
+        </div>
+        <div class="tcar__nav">
+          <button class="tcar__btn tcar__btn--prev" type="button" data-tdir="-1" aria-label="Previous quote">{{ICON:chevron-right}}</button>
+          <div class="tcar__dots" role="group" aria-label="Choose a quote"></div>
+          <button class="tcar__btn" type="button" data-tdir="1" aria-label="Next quote">{{ICON:chevron-right}}</button>
+          <button class="tcar__btn tcar__pause" type="button" aria-pressed="false" aria-label="Pause quotes" data-tpause>{{ICON:pause}}</button>
+        </div>
+      </div>
+
+      <ul class="press-strip reveal" aria-label="Press and recognition">
+        <li><a href="https://mindanaogoldstardaily.com/american-teen-builds-solar-flood-sensor-for-farms-including-bukidnon-co-op" rel="noopener"><span>Featured in</span><b>Mindanao Gold Star Daily (23 Nov 2026)</b></a></li>
+        <li><span>AEYN Our Heroes</span><b>Feature coming soon</b></li>
+        <li><span>Semifinalist</span><b>Northeastern Next Up Founders Prize</b></li>
+      </ul>
+
+      <p class="join reveal"><a class="btn" href="#request">Join the FMS Supporters</a></p>
     </div>
   </section>
 
@@ -398,6 +557,25 @@
     pb.setAttribute('aria-pressed', String(on)); $('span', pb).textContent = on ? 'Play' : 'Pause';
   });
 
+  /* Supporter quotes carousel */
+  const tc = $('[data-tcar]');
+  if (tc) {
+    const tr = $('.tcar__track', tc), sl = $$('.tcar__slide', tc), dots = $('.tcar__dots', tc);
+    const go = (i) => { i = (i + sl.length) % sl.length; tr.scrollTo({ left: sl[i].offsetLeft - tr.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    const ds = sl.map((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Quote ' + (i + 1)); b.addEventListener('click', () => go(i)); dots.append(b); return b; });
+    const at = () => Math.round(tr.scrollLeft / tr.clientWidth);
+    const mark = () => ds.forEach((b, i) => b.setAttribute('aria-current', String(i === at())));
+    tr.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); mark();
+    $$('[data-tdir]', tc).forEach((b) => b.addEventListener('click', () => go(at() + +b.dataset.tdir)));
+    const tp = $('[data-tpause]', tc); let held = false, stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sync = () => { tp.setAttribute('aria-pressed', String(stopped)); tp.setAttribute('aria-label', stopped ? 'Play quotes' : 'Pause quotes'); tp.innerHTML = stopped ? PLAY : PAUSE; };
+    const PAUSE = tp.innerHTML, PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+    tp.addEventListener('click', () => { stopped = !stopped; sync(); }); sync();
+    tc.addEventListener('mouseenter', () => { held = true; }); tc.addEventListener('mouseleave', () => { held = false; });
+    tc.addEventListener('focusin', () => { held = true; }); tc.addEventListener('focusout', () => { held = false; });
+    setInterval(() => { if (!held && !stopped && !document.hidden && tc.getBoundingClientRect().top < innerHeight) go(at() + 1); }, 7000);
+  }
+
   /* Hardware hotspots */
   const P = [
     ['Sealed case', 'A clear, sealed box keeps rain out and lets you see the electronics without opening it.'],
@@ -421,7 +599,7 @@
     const n = +sp.value, fms = 4500 + (n - 1) * 3800, com = n * 54000;
     $('#spots-n').textContent = n; $('#val-fms').textContent = peso(fms); $('#val-com').textContent = peso(com);
     $('#bar-fms').style.transform = 'scaleX(' + (fms / com) + ')';
-    $('#calc-save').textContent = peso(com - fms) + ' less, ' + Math.round(100 - fms / com * 100) + '% below the commercial price.';
+    $('#calc-save').textContent = peso(com - fms) + ' less, ' + Math.floor(100 - fms / com * 100) + '% below the commercial price.';
     mail();
   };
 
